@@ -173,8 +173,8 @@ function splitHeadlineWords() {
     acceptNode(node) {
       // Skip if inside a .dot span or .rotating-word span
       if (node.parentElement.classList.contains("dot") ||
-          node.parentElement.classList.contains("rotating-word") ||
-          node.parentElement.classList.contains("rotating-word-container")) {
+        node.parentElement.classList.contains("rotating-word") ||
+        node.parentElement.classList.contains("rotating-word-container")) {
         return NodeFilter.FILTER_REJECT;
       }
       return node.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
@@ -558,9 +558,9 @@ async function handleSubmit(e) {
       const errors = body.detail || [];
       const errorHTML = Array.isArray(errors)
         ? errors.map(err => {
-            const loc = Array.isArray(err.loc) ? err.loc.join(" → ") : "campo";
-            return `<div class="error-item"><span class="error-campo">${loc}</span>${err.msg || err}</div>`;
-          }).join("")
+          const loc = Array.isArray(err.loc) ? err.loc.join(" → ") : "campo";
+          return `<div class="error-item"><span class="error-campo">${loc}</span>${err.msg || err}</div>`;
+        }).join("")
         : `<div class="error-item">${JSON.stringify(errors)}</div>`;
       resultEl.innerHTML = `
         <button class="result-close" onclick="this.parentElement.classList.add('hidden')">×</button>
@@ -629,7 +629,7 @@ async function loadEncuestas() {
         <td>${enc.departamento || "—"}</td>
         <td>${respLen}</td>
         <td>
-          <button class="btn-table btn-view" onclick='viewRecord(${JSON.stringify(rec).replace(/'/g,"&#39;")})'>Ver</button>
+          <button class="btn-table btn-view" onclick='viewRecord(${JSON.stringify(rec).replace(/'/g, "&#39;")})'>Ver</button>
           <button class="btn-table btn-delete" onclick="confirmDeleteRecord(${id})">Eliminar</button>
         </td>
       </tr>`;
@@ -857,9 +857,9 @@ function setupTestRejectButton() {
         const errors = body.detail || body.errores || [];
         const errorHTML = Array.isArray(errors)
           ? errors.map(err => {
-              const loc = err.loc ? err.loc.join(' → ') : (err.campo || 'campo');
-              return `<div class="error-item"><span class="error-campo">${loc}</span>${err.msg || err.mensaje || err}</div>`;
-            }).join('')
+            const loc = err.loc ? err.loc.join(' → ') : (err.campo || 'campo');
+            return `<div class="error-item"><span class="error-campo">${loc}</span>${err.msg || err.mensaje || err}</div>`;
+          }).join('')
           : `<div class="error-item">${JSON.stringify(errors)}</div>`;
         resultEl.innerHTML = `
           <button class="result-close" onclick="this.parentElement.classList.add('hidden')">×</button>
