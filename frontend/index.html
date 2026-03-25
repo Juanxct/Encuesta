@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EncuestAPI — Pipeline de Validación Estadística</title>
+  <meta name="description" content="Pipeline de validación estadística bajo paradigma confirmatorio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══ BANNER ═══ -->
+  <div id="api-banner" class="api-banner hidden">
+    ⚠ API desconectada — inicia el servidor con <code>uvicorn app.main:app --reload</code>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- LAYER 1 — LANDING                     -->
+  <!-- ═══════════════════════════════════════ -->
+  <section id="landing" class="landing">
+
+    <!-- Ambient glow orbs -->
+    <div class="glow-orb glow-blue-1"></div>
+    <div class="glow-orb glow-orange-1"></div>
+    <div class="glow-orb glow-blue-2"></div>
+
+    <nav class="navbar">
+      <div class="navbar-logo">
+        <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L4 8v8c0 7.73 5.12 14.95 12 16 6.88-1.05 12-8.27 12-16V8L16 2z" fill="#2563EB"/>
+          <polyline points="10,16 14,20 22,12" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-text">Encuest<span class="logo-accent">API</span></span>
+      </div>
+      <div class="navbar-links">
+        <a href="#" id="nav-dashboard-link" class="navbar-link">Panel de control</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+
+      <!-- LEFT: Carousel -->
+      <div class="hero-left">
+        <div class="carousel-wrapper">
+          <div class="carousel-container" id="carousel-container">
+            <div class="carousel-track" id="carousel-track">
+
+              <!-- ═══ SLIDE 1 — Data Ingestion ═══ -->
+              <div class="carousel-slide slide-active">
+                <div class="slide-label">Paso 1 · Ingesta</div>
+                <div class="slide-headline">Tus datos ingresan al pipeline</div>
+                <div class="slide-scene scene-ingestion">
+                  <div class="scene-particle p1"></div>
+                  <div class="scene-particle p2"></div>
+                  <div class="scene-particle p3"></div>
+                  <div class="scene-particle p4"></div>
+                  <div class="scene-particle p5"></div>
+                  <div class="ing-form">
+                    <div class="ing-field">
+                      <span class="ing-label">Nombre</span>
+                      <div class="ing-input"><div class="ing-fill-bar fill-1"></div></div>
+                    </div>
+                    <div class="ing-field">
+                      <span class="ing-label">Edad</span>
+                      <div class="ing-input ing-short"><div class="ing-fill-bar fill-2"></div></div>
+                    </div>
+                    <div class="ing-field">
+                      <span class="ing-label">Estrato</span>
+                      <div class="ing-input ing-short"><div class="ing-fill-bar fill-3"></div></div>
+                    </div>
+                    <div class="ing-submit">Enviar →</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ═══ SLIDE 2 — Validation ═══ -->
+              <div class="carousel-slide">
+                <div class="slide-label">Paso 2 · Validación</div>
+                <div class="slide-headline">Cada campo se verifica al instante</div>
+                <div class="slide-scene scene-validation">
+                  <div class="val-pipeline">
+                    <div class="val-node" data-step="1"><span class="val-check">✓</span></div>
+                    <div class="val-line"><div class="val-line-fill"></div></div>
+                    <div class="val-node" data-step="2"><span class="val-check">✓</span></div>
+                    <div class="val-line"><div class="val-line-fill"></div></div>
+                    <div class="val-node" data-step="3"><span class="val-check">✓</span></div>
+                    <div class="val-line"><div class="val-line-fill"></div></div>
+                    <div class="val-node" data-step="4"><span class="val-check">✓</span></div>
+                  </div>
+                  <div class="val-labels">
+                    <span>Ingesta</span><span>Validación</span><span>Limpieza</span><span>Almac.</span>
+                  </div>
+                  <div class="val-packet"></div>
+                  <div class="val-pills">
+                    <span class="val-pill pill-1">Nombre ✓</span>
+                    <span class="val-pill pill-2">Edad ✓</span>
+                    <span class="val-pill pill-3">Estrato ✓</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ═══ SLIDE 3 — Storage ═══ -->
+              <div class="carousel-slide">
+                <div class="slide-label">Paso 3 · Almacenamiento</div>
+                <div class="slide-headline">Datos limpios, almacenados con seguridad</div>
+                <div class="slide-scene scene-storage">
+                  <div class="sto-grid-bg"></div>
+                  <div class="sto-counter"><span class="sto-count">47</span> registros</div>
+                  <div class="sto-table">
+                    <div class="sto-row row-1"><div class="sto-cell c1"></div><div class="sto-cell c2"></div><div class="sto-cell c3"></div><span class="sto-check">✓</span></div>
+                    <div class="sto-row row-2"><div class="sto-cell c1"></div><div class="sto-cell c4"></div><div class="sto-cell c5"></div><span class="sto-check">✓</span></div>
+                    <div class="sto-row row-3"><div class="sto-cell c2"></div><div class="sto-cell c1"></div><div class="sto-cell c3"></div><span class="sto-check">✓</span></div>
+                    <div class="sto-row row-4"><div class="sto-cell c4"></div><div class="sto-cell c5"></div><div class="sto-cell c1"></div><span class="sto-check">✓</span></div>
+                    <div class="sto-row row-5"><div class="sto-cell c3"></div><div class="sto-cell c2"></div><div class="sto-cell c4"></div><span class="sto-check">✓</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ═══ SLIDE 4 — Analytics ═══ -->
+              <div class="carousel-slide">
+                <div class="slide-label">Paso 4 · Análisis</div>
+                <div class="slide-headline">Estadísticas de un vistazo</div>
+                <div class="slide-scene scene-analytics">
+                  <svg class="ana-deco-pie" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="30 70" opacity="0.08"/></svg>
+                  <svg class="ana-deco-line" viewBox="0 0 60 30"><polyline points="0,25 15,10 30,18 45,5 60,15" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.06"/></svg>
+                  <div class="ana-metrics">
+                    <div class="ana-metric"><span class="ana-val val-count-1">47</span><span class="ana-lbl">Total</span></div>
+                    <div class="ana-metric"><span class="ana-val val-count-2">32.5</span><span class="ana-lbl">Edad prom.</span></div>
+                  </div>
+                  <div class="ana-bars">
+                    <div class="ana-bar-row"><span class="ana-bar-lbl">Estrato 1</span><div class="ana-bar-track"><div class="ana-bar-fill bar-1"></div></div></div>
+                    <div class="ana-bar-row"><span class="ana-bar-lbl">Estrato 2</span><div class="ana-bar-track"><div class="ana-bar-fill bar-2"></div></div></div>
+                    <div class="ana-bar-row"><span class="ana-bar-lbl">Estrato 3</span><div class="ana-bar-track"><div class="ana-bar-fill bar-3"></div></div></div>
+                    <div class="ana-bar-row"><span class="ana-bar-lbl">Estrato 4</span><div class="ana-bar-track"><div class="ana-bar-fill bar-4"></div></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ═══ SLIDE 5 — DLQ ═══ -->
+              <div class="carousel-slide">
+                <div class="slide-label">Paso 5 · Calidad</div>
+                <div class="slide-headline">Nada se escapa del control</div>
+                <div class="slide-scene scene-dlq">
+                  <div class="dlq-caution-bg"></div>
+                  <div class="dlq-rejected-card rej-1">
+                    <span class="dlq-rej-badge">✗ RECHAZADO</span>
+                    <span class="dlq-rej-text">Edad fuera de rango: valor 150</span>
+                  </div>
+                  <div class="dlq-rejected-card rej-2">
+                    <span class="dlq-rej-badge">✗ RECHAZADO</span>
+                    <span class="dlq-rej-text">Estrato inválido: debe ser 1–6</span>
+                  </div>
+                  <div class="dlq-shield-wrap">
+                    <svg class="dlq-shield" viewBox="0 0 48 48" fill="none">
+                      <path d="M24 4L8 12v8c0 11.6 6.84 22.43 16 24 9.16-1.57 16-12.4 16-24v-8L24 4z" fill="#2563EB" opacity="0.12"/>
+                      <path d="M24 4L8 12v8c0 11.6 6.84 22.43 16 24 9.16-1.57 16-12.4 16-24v-8L24 4z" fill="none" stroke="#2563EB" stroke-width="1.5"/>
+                      <polyline points="16,24 21,29 32,18" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="dlq-shield-glow"></div>
+                  </div>
+                  <div class="dlq-caught">2 detectados</div>
+                </div>
+              </div>
+
+            </div><!-- /track -->
+          </div><!-- /container -->
+
+          <!-- Arrows -->
+          <button class="carousel-arrow carousel-prev" id="carousel-prev" aria-label="Slide anterior">‹</button>
+          <button class="carousel-arrow carousel-next" id="carousel-next" aria-label="Siguiente slide">›</button>
+
+          <!-- Dots -->
+          <div class="carousel-dots" id="carousel-dots">
+            <button class="carousel-dot active" data-slide="0" aria-label="Slide 1"></button>
+            <button class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
+            <button class="carousel-dot" data-slide="2" aria-label="Slide 3"></button>
+            <button class="carousel-dot" data-slide="3" aria-label="Slide 4"></button>
+            <button class="carousel-dot" data-slide="4" aria-label="Slide 5"></button>
+          </div>
+        </div><!-- /wrapper -->
+      </div>
+
+      <!-- RIGHT: Text -->
+      <div class="hero-right">
+        <h1 class="hero-headline">
+          Datos limpios<span class="dot">.</span><br />
+          Decisiones <span class="rotating-word-container">
+            <span class="rotating-word active">confiables</span>
+            <span class="rotating-word">inteligentes</span>
+            <span class="rotating-word">certeras</span>
+            <span class="rotating-word">precisas</span>
+          </span><span class="dot">.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Recolectamos y validamos tus respuestas
+          con precisión estadística. Simple para
+          quien responde, riguroso para quien analiza.
+        </p>
+        <button id="cta-button" class="btn-cta">Comenzar ahora <span class="cta-arrow">→</span></button>
+      </div>
+    </div>
+
+    <footer class="landing-footer">
+      <div class="footer-inner">
+        <span>EncuestAPI © 2026</span>
+        <span>Paradigma confirmatorio: la validación precede a la visualización.</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- LAYER 2 — DASHBOARD                   -->
+  <!-- ═══════════════════════════════════════ -->
+  <section id="dashboard" class="dashboard hidden">
+
+    <!-- WHITE SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <svg class="sidebar-logo-icon" width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L4 8v8c0 7.73 5.12 14.95 12 16 6.88-1.05 12-8.27 12-16V8L16 2z" fill="#2563EB"/>
+          <polyline points="10,16 14,20 22,12" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="sidebar-brand">Encuest<span class="logo-accent">API</span></span>
+      </div>
+      <div class="sidebar-divider"></div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">PRINCIPAL</div>
+        <a href="#" class="sidebar-link active" data-panel="pipeline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Pipeline
+        </a>
+        <a href="#" class="sidebar-link" data-panel="encuestas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Encuestas
+        </a>
+
+        <div class="sidebar-section-label">ANÁLISIS</div>
+        <a href="#" class="sidebar-link" data-panel="estadisticas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="10" y1="4" x2="10" y2="20"/></svg>
+          Estadísticas
+        </a>
+        <a href="#" class="sidebar-link" data-panel="dlq">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          DLQ
+        </a>
+
+        <div class="sidebar-section-label">SISTEMA</div>
+        <a href="#" id="back-to-landing" class="sidebar-link sidebar-back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Volver al inicio
+        </a>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-status" id="sidebar-status">
+        <span class="status-dot status-offline"></span>
+        <span class="status-text">Verificando…</span>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dash-main">
+      <!-- Particles -->
+      <div class="particles-bg">
+        <div class="particle pb1"></div><div class="particle pb2"></div>
+        <div class="particle pb3"></div><div class="particle pb4"></div>
+        <div class="particle pb5"></div><div class="particle pb6"></div>
+        <div class="particle po1"></div><div class="particle po2"></div>
+        <div class="particle po3"></div><div class="particle po4"></div>
+        <div class="particle po5"></div><div class="particle po6"></div>
+      </div>
+
+      <!-- ═══ PANEL 1: Pipeline ═══ -->
+      <div id="panel-pipeline" class="panel active">
+        <div class="panel-top">
+          <div>
+            <div class="breadcrumb">Dashboard &gt; Pipeline</div>
+            <h2 class="panel-title">Pipeline</h2>
+            <p class="panel-subtitle">Ingresa, valida y almacena encuestas</p>
+          </div>
+          <button class="btn-refresh" id="btn-refresh-pipeline" aria-label="Actualizar datos" title="Actualizar datos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
+        </div>
+
+        <div class="quick-cards">
+          <div class="quick-card qc-blue" id="qc-new-survey">
+            <svg class="qc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            <div class="qc-text"><div class="qc-title">Nueva Encuesta</div><div class="qc-desc">Ingresa y valida datos al pipeline</div></div>
+          </div>
+          <div class="quick-card qc-orange" data-goto="estadisticas">
+            <svg class="qc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="10" y1="4" x2="10" y2="20"/></svg>
+            <div class="qc-text"><div class="qc-title">Ver Estadísticas</div><div class="qc-desc">Analiza los datos recolectados</div></div>
+          </div>
+          <div class="quick-card qc-green" id="qc-export">
+            <svg class="qc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <div class="qc-text"><div class="qc-title">Exportar CSV</div><div class="qc-desc">Descarga todos los registros</div></div>
+          </div>
+        </div>
+
+        <div class="test-reject-wrap">
+          <button id="btn-test-reject" class="btn-test-reject">
+            <svg width="14" height="14" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012
+                2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0
+                01-2-2V9m0 0h18"/>
+            </svg>
+            Probar rechazo del pipeline
+          </button>
+          <span class="test-reject-hint">
+            Envía datos inválidos para demostrar la aduana
+          </span>
+        </div>
+
+        <div class="thermometer-wrap">
+          <div class="thermo-labels-top">
+            <span id="thermo-label-acc">✓ Aceptados: —</span>
+            <span id="thermo-label-rej">✗ Rechazados: —</span>
+          </div>
+          <div class="thermometer-bar">
+            <div class="thermo-accepted" id="thermo-accepted" style="width:100%"></div>
+            <div class="thermo-rejected" id="thermo-rejected" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3 class="form-card-title">Datos del Encuestado</h3>
+          <form id="survey-form" autocomplete="off">
+            <div class="form-grid">
+              <div class="form-group"><label for="inp-nombre">Nombre</label><input type="text" id="inp-nombre" placeholder="Nombre completo" required /></div>
+              <div class="form-group"><label for="inp-edad">Edad</label><input type="number" id="inp-edad" placeholder="18" min="0" max="120" required /></div>
+              <div class="form-group"><label for="inp-estrato">Estrato</label><select id="inp-estrato" required><option value="">Seleccionar</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+              <div class="form-group"><label for="inp-departamento">Departamento</label><select id="inp-departamento" required><option value="">Seleccionar</option></select></div>
+            </div>
+
+            <!-- Survey Questions — ESH 2026 -->
+            <div class="survey-section-header">
+              <h3 class="survey-section-title">Respuestas de la encuesta — ESH 2026</h3>
+              <p class="survey-section-subtitle">Preguntas basadas en la Encuesta Socioeconómica de Hogares</p>
+            </div>
+
+            <div class="survey-question-card" data-type="likert">
+              <div class="question-badge question-badge-likert">P01 — Likert (1 a 5)</div>
+              <p class="question-text">¿Cómo califica la estabilidad económica de su hogar en el último año?</p>
+              <select class="question-input" data-pregunta-id="1" data-tipo="likert" required>
+                <option value="">Seleccionar</option>
+                <option value="1">1 — Muy mala</option>
+                <option value="2">2 — Mala</option>
+                <option value="3">3 — Neutral</option>
+                <option value="4">4 — Buena</option>
+                <option value="5">5 — Muy buena</option>
+              </select>
+            </div>
+
+            <div class="survey-question-card" data-type="likert">
+              <div class="question-badge question-badge-likert">P02 — Likert (1 a 5)</div>
+              <p class="question-text">¿Qué tan satisfecho está con las oportunidades de empleo en su región?</p>
+              <select class="question-input" data-pregunta-id="2" data-tipo="likert" required>
+                <option value="">Seleccionar</option>
+                <option value="1">1 — Totalmente insatisfecho</option>
+                <option value="2">2 — Insatisfecho</option>
+                <option value="3">3 — Neutral</option>
+                <option value="4">4 — Satisfecho</option>
+                <option value="5">5 — Totalmente satisfecho</option>
+              </select>
+            </div>
+
+            <div class="survey-question-card" data-type="porcentaje">
+              <div class="question-badge question-badge-porcentaje">P03 — Porcentaje</div>
+              <p class="question-text">¿Qué porcentaje de los ingresos del hogar se destina a vivienda (arriendo o hipoteca)?</p>
+              <input type="number" class="question-input" data-pregunta-id="3" data-tipo="porcentaje" min="0" max="100" step="0.1" placeholder="0 - 100" required />
+            </div>
+
+            <div class="survey-question-card" data-type="porcentaje">
+              <div class="question-badge question-badge-porcentaje">P04 — Porcentaje</div>
+              <p class="question-text">¿Qué porcentaje de los miembros del hogar mayores de 18 años tienen empleo formal?</p>
+              <input type="number" class="question-input" data-pregunta-id="4" data-tipo="porcentaje" min="0" max="100" step="0.1" placeholder="0 - 100" required />
+            </div>
+
+            <div class="survey-question-card" data-type="texto">
+              <div class="question-badge question-badge-texto">P05 — Texto</div>
+              <p class="question-text">¿Cuál es el nivel educativo más alto alcanzado por el jefe del hogar?</p>
+              <select class="question-input" data-pregunta-id="5" data-tipo="texto" required>
+                <option value="">Seleccionar</option>
+                <option value="Ninguno">Ninguno</option>
+                <option value="Primaria incompleta">Primaria incompleta</option>
+                <option value="Primaria completa">Primaria completa</option>
+                <option value="Secundaria incompleta">Secundaria incompleta</option>
+                <option value="Secundaria completa">Secundaria completa</option>
+                <option value="Técnico/Tecnológico">Técnico/Tecnológico</option>
+                <option value="Universitario">Universitario</option>
+                <option value="Posgrado">Posgrado</option>
+              </select>
+            </div>
+
+            <div class="survey-question-card" data-type="texto">
+              <div class="question-badge question-badge-texto">P06 — Texto</div>
+              <p class="question-text">Describa brevemente la principal necesidad insatisfecha de su hogar</p>
+              <input type="text" class="question-input" data-pregunta-id="6" data-tipo="texto" placeholder="Ej: acceso a agua potable, transporte, salud..." required />
+            </div>
+            <button type="submit" class="btn-submit" id="btn-submit">Enviar al Pipeline →</button>
+          </form>
+        </div>
+
+        <div class="pipeline-anim" id="pipeline-anim">
+          <div class="stage" id="stage-ingesta"><span class="stage-dot"></span>Ingesta</div>
+          <div class="stage-connector"></div>
+          <div class="stage" id="stage-validacion"><span class="stage-dot"></span>Validación</div>
+          <div class="stage-connector"></div>
+          <div class="stage" id="stage-limpieza"><span class="stage-dot"></span>Limpieza</div>
+          <div class="stage-connector"></div>
+          <div class="stage" id="stage-almacenamiento"><span class="stage-dot"></span>Almacenamiento</div>
+        </div>
+        <div id="submit-result" class="submit-result hidden"></div>
+      </div>
+
+      <!-- ═══ PANEL 2: Encuestas ═══ -->
+      <div id="panel-encuestas" class="panel">
+        <div class="panel-top">
+          <div>
+            <div class="breadcrumb">Dashboard &gt; Encuestas</div>
+            <h2 class="panel-title">Registros Validados</h2>
+            <p class="panel-subtitle">Encuestas que pasaron el pipeline correctamente</p>
+          </div>
+          <button id="btn-export-csv" class="btn-export">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:16px;height:16px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar CSV
+          </button>
+        </div>
+        <div id="encuestas-content"></div>
+      </div>
+
+      <!-- ═══ PANEL 3: Estadísticas ═══ -->
+      <div id="panel-estadisticas" class="panel">
+        <div class="panel-top">
+          <div>
+            <div class="breadcrumb">Dashboard &gt; Estadísticas</div>
+            <h2 class="panel-title">Análisis Estadístico</h2>
+            <p class="panel-subtitle">Resumen de los datos recolectados</p>
+          </div>
+          <button class="btn-refresh" id="btn-refresh-stats" aria-label="Actualizar datos" title="Actualizar datos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
+        </div>
+        <div id="stats-content"></div>
+        <div class="refresh-indicator" id="refresh-indicator">Última actualización: hace 0 segundos</div>
+      </div>
+
+      <!-- ═══ PANEL 4: DLQ ═══ -->
+      <div id="panel-dlq" class="panel">
+        <div class="panel-top">
+          <div>
+            <div class="breadcrumb">Dashboard &gt; DLQ</div>
+            <h2 class="panel-title">Dead Letter Queue <span class="dlq-count-badge" id="dlq-count-badge">0</span></h2>
+            <p class="panel-subtitle">Registros rechazados por el pipeline</p>
+          </div>
+        </div>
+        <div id="dlq-content"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Modal -->
+  <div id="record-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header"><h3 id="modal-title">Detalle de Encuesta</h3><button id="modal-close" class="modal-close">×</button></div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
