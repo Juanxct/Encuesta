@@ -10,7 +10,7 @@
 // CONFIG
 // ═══════════════════════════════════════════════════════════════
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://encuesta-lbow.onrender.com";
 
 const DEPARTAMENTOS = [
   "Antioquia", "Cundinamarca", "Valle del Cauca", "Atlántico",
